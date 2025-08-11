@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Signup</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f4f4; }
+  .container {
+    max-width: 400px; margin: 50px auto; padding: 20px;
+    background: white; border-radius: 5px; box-shadow: 0 0 10px #ccc;
+  }
+  input[type=text], input[type=email], input[type=password] {
+    width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box;
+  }
+  button {
+    width: 100%; padding: 10px; background: #5cb85c; border: none; color: white;
+    font-size: 16px; cursor: pointer; border-radius: 3px;
+  }
+  button:hover { background: #4cae4c; }
+  .error { color: red; font-size: 14px; margin-top: -5px; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Signup</h2>
+  <form id="signupForm" action="/signup" method="POST" novalidate>
+    <label for="username">Username</label><br />
+    <input type="text" id="username" name="username" required />
+    <div id="usernameError" class="error"></div>
+    
+    <label for="email">Email</label><br />
+    <input type="email" id="email" name="email" required />
+    <div id="emailError" class="error"></div>
+    
+    <label for="password">Password</label><br />
+    <input type="password" id="password" name="password" required />
+    <div id="passwordError" class="error"></div>
+    
+    <button type="submit">Sign Up</button>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('signupForm');
+
+  form.addEventListener('submit', function(e) {
+    
+    document.getElementById('usernameError').textContent = '';
+    document.getElementById('emailError').textContent = '';
+    document.getElementById('passwordError').textContent = '';
+
+    let valid = true;
+
+    const username = form.username.value.trim();
+    const email = form.email.value.trim();
+    const password = form.password.value;
+
+    if (username === '') {
+      document.getElementById('usernameError').textContent = 'Username is required.';
+      valid = false;
+    }
+
+   
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (email === '') {
+      document.getElementById('emailError').textContent = 'Email is required.';
+      valid = false;
+    } else if (!emailRegex.test(email)) {
+      document.getElementById('emailError').textContent = 'Please enter a valid email.';
+      valid = false;
+    }
+
+    if (password.length < 6) {
+      document.getElementById('passwordError').textContent = 'Password must be at least 6 characters.';
+      valid = false;
+    }
+
+    if (!valid) {
+      e.preventDefault(); 
+    }
+  });
+</script>
+
+</body>
+</html>

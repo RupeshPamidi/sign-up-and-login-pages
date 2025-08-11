@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f4f4; }
+  .container {
+    max-width: 400px; margin: 50px auto; padding: 20px;
+    background: white; border-radius: 5px; box-shadow: 0 0 10px #ccc;
+  }
+  input[type=text], input[type=password] {
+    width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box;
+  }
+  button {
+    width: 100%; padding: 10px; background: #337ab7; border: none; color: white;
+    font-size: 16px; cursor: pointer; border-radius: 3px;
+  }
+  button:hover { background: #286090; }
+  .error { color: red; font-size: 14px; margin-top: -5px; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Login</h2>
+  <form id="loginForm" action="/login" method="POST" novalidate>
+    <label for="username">Username</label><br />
+    <input type="text" id="username" name="username" required />
+    <div id="usernameError" class="error"></div>
+    
+    <label for="password">Password</label><br />
+    <input type="password" id="password" name="password" required />
+    <div id="passwordError" class="error"></div>
+    
+    <button type="submit">Login</button>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('loginForm');
+
+  form.addEventListener('submit', function(e) {
+    
+    document.getElementById('usernameError').textContent = '';
+    document.getElementById('passwordError').textContent = '';
+
+    let valid = true;
+
+    const username = form.username.value.trim();
+    const password = form.password.value;
+
+    if (username === '') {
+      document.getElementById('usernameError').textContent = 'Username is required.';
+      valid = false;
+    }
+
+    if (password === '') {
+      document.getElementById('passwordError').textContent = 'Password is required.';
+      valid = false;
+    }
+
+    if (!valid) {
+      e.preventDefault();
+    }
+  });
+</script>
+
+</body>
+</html>
